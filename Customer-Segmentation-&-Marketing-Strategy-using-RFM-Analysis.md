@@ -27,6 +27,7 @@ The original dataset had 30 columns, however, only 7 were kept:
 ### Cleaning
 * `Date` was converted from string data type to datetime data type
 * Dropped all rows that had null values
+* After cleaning, the dataset is now left with 7 columns and 181,777 entries.
 
 ***
 
@@ -47,3 +48,59 @@ Frequency and Monetary didn't have to be calculated since they were already part
 > For example, if the recency value is low, then the Recency score is high. If the frequency value is high, then the Frequency score is high. If the monetary value is high, then the Monetary score is high.
 * The final RFM score is calculated by summing R + F + M. The range of scores is 3 to 15.
 
+***
+
+# Customer Segmentation
+* Using KMeans Clustering with k = 4, customers were grouped into 4 distinct personas: Loyal Customer, Potential Loyalist, At Risk, and Inactive.
+
+| Cluster | Persona | Avg. Recency | Avg. Frequency | Avg. Monetary | Description |
+| -------- | -------- | -------- | -------- | -------- | -------- |
+| 0 | Inactive | 279 | 6.3 | 1,270 | Used to be active, but hasn't been back in a long time. |
+| 1 | At Risk | 183 | 2.1 | 456 | Spending is low and hasn't shopped in a while. |
+| 2 | Loyal Customer | 174 | 8.7 | 3,237 | High spenders, shops frequently and recently. |
+| 3 | Potential Loyalist | 72 | 6.0 | 1,204 | Recently active. |
+
+
+***
+
+# Dashboard Visualization and Insights
+
+![Tableau Dashboard](https://github.com/tinabnguyen/Retail_data_analysis/blob/main/Retail_Tableau.png)
+
+### Insights - Personas
+
+Loyal Customer:
+* Smallest group but have the highest contribution to revenue.
+* Highly frequent and high spending shopper.
+
+Potential Loyalists
+* Recently active, could grow into Loyal Customers.
+* Increasing frequency and spending.
+* Metrics are reaching what Inactive customers have, because Inactive Customers used to be Loyal.
+
+Inactive
+* Used to be valuable, need reactivation.
+* Decreasing trend for frequency and spending.
+
+At Risk
+* Lowest spend and frequency, costly to retain.
+
+### Demographics 
+* 18-24 age group contribute to the most revenue, then age group 25-34.
+* 18-24 age group have the highest number of Loyal Customers but also the highest number of Inactive customers.
+* There are more male customers that are Loyal Customers and Potential Loyalists.
+
+
+***
+
+
+# Marketing Strategy Recommendations
+
+| Persona | KPI Focus | Marketing Strategy |
+| --------| --------- | ------------------ |
+| Loyal Customer | Loyalty & Upsell | VIP perks, early access, referral rewards, cross-sell bundles |
+| Potential Loyalist | Frequency | Personalized offers, loyalty point multipliers, exclusive promos | 
+| Inactive | Recency | Win-back campaigns, seasonal discounts, reminders about past purchases | 
+| At Risk | ROI Evaluation | Low-cost discounts, surveys, or reallocate spend elsewhere |
+
+> Focus investment on Loyal and Potential Loyalists (highest ROI). Re-engage Inactive customers with win-back campaigns. Minimize spend on At Risk customers where ROI is low.
