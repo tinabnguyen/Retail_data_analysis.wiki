@@ -104,3 +104,9 @@ At Risk
 | At Risk | ROI Evaluation | Low-cost discounts, surveys, or reallocate spend elsewhere |
 
 > Focus investment on Loyal and Potential Loyalists (highest ROI). Re-engage Inactive customers with win-back campaigns. Minimize spend on At Risk customers where ROI is low.
+
+
+***
+# Future Improvements
+* Churn Prediction Model - ranked list of customers with churn risk so that win-back campaigns can be used on the top x%.
+* Customer Lifetime Value Forecasting - estimate future value of a customer in order to know how much recourses to spend on retaining them.
